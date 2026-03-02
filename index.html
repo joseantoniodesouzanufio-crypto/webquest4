@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebQuest: Fundamentos Pedagógicos y Neurociencia Cognitiva</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        header {
+            background: #5cb85c;
+            color: white;
+            padding-top: 30px;
+            min-height: 70px;
+            border-bottom: 3px solid #333;
+        }
+
+        header a {
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+
+        header ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+        }
+
+        header li {
+            float: left;
+            display: inline;
+            padding: 0 20px 0 20px;
+        }
+
+        header #branding {
+            float: left;
+        }
+
+        header #branding h1 {
+            margin: 0;
+        }
+
+        header nav {
+            float: right;
+            margin-top: 10px;
+        }
+
+        .tab-container {
+            background: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button-container {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+
+        .tab-button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #eee;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+            color: #666;
+        }
+
+        .tab-button:hover {
+            background-color: #ddd;
+        }
+
+        .tab-button.active {
+            background-color: #fff;
+            color: #333;
+            border-bottom: 2px solid #5cb85c;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .resource-link {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        .quiz-question {
+            margin-bottom: 15px;
+        }
+
+        .quiz-options label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .quiz-options input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        .quiz-feedback {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .drag-drop-container {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .drag-column {
+            width: 45%;
+            border: 1px dashed #ccc;
+            padding: 10px;
+            min-height: 150px;
+        }
+
+        .drag-item {
+            background-color: #e9e9e9;
+            border: 1px solid #ccc;
+            padding: 8px;
+            margin-bottom: 5px;
+            cursor: move;
+        }
+
+        .match-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .match-column {
+            width: 45%;
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+
+        footer {
+            padding: 20px;
+            margin-top: 20px;
+            color: #fff;
+            background-color: #333;
+            text-align: center;
+        }
+        /* Responsive Styles */
+        @media(max-width: 768px) {
+            header {
+                text-align: center;
+            }
+
+            header #branding {
+                float: none;
+                padding-bottom: 15px;
+            }
+
+            header nav {
+                float: none;
+                margin-top: 0;
+            }
+
+            header li {
+                float: none;
+                display: block;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .drag-drop-container {
+                flex-direction: column;
+            }
+
+            .drag-column {
+                width: 90%;
+                margin-bottom: 10px;
+            }
+
+            .match-container {
+                width: 100%;
+            }
+
+            .match-row {
+                flex-direction: column;
+            }
+
+            .match-column {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                <h1><span class="highlight">Fundamentos Pedagógicos</span> y Neurociencia Cognitiva</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showTab('introduccion')">Introducción</a></li>
+                    <li><a href="#" onclick="showTab('tarea')">Tarea</a></li>
+                    <li><a href="#" onclick="showTab('proceso')">Proceso</a></li>
+                    <li><a href="#" onclick="showTab('recursos')">Recursos</a></li>
+                    <li><a href="#" onclick="showTab('evaluacion')">Evaluación</a></li>
+                    <li><a href="#" onclick="showTab('conclusion')">Conclusión</a></li>
+                    <li><a href="#" onclick="showTab('quiz')">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container tab-container">
+        <!-- Introducción -->
+        <div id="introduccion" class="tab-content active">
+            <h2>Introducción</h2>
+            <div class="card">
+                <p>
+                    Estimados estudiantes de maestría,
+                </p>
+                <p>
+                    En el ámbito educativo actual, nos enfrentamos a un desafío constante: ¿cómo podemos optimizar el proceso de aprendizaje para que sea más significativo y efectivo? Los dispositivos básicos para el aprendizaje (DBA), que incluyen la memoria, la motivación, la atención, la concentración y la percepción, juegan un papel fundamental en este proceso. Sin embargo, muchas veces estos aspectos son subestimados o no se comprenden en su totalidad.
+                </p>
+                <p>
+                    Esta WebQuest está diseñada para abordar este problema, proporcionando una exploración profunda de los fundamentos pedagógicos y la neurociencia cognitiva que sustentan los DBA. A través de la investigación, el análisis y la colaboración, desarrollaremos estrategias prácticas para mejorar nuestra práctica educativa y fomentar un aprendizaje más significativo en nuestros estudiantes.
+                </p>
+
+                 <p>
+                    En la unidad anterior, sentamos las bases teóricas de la pedagogía moderna. Ahora, profundizaremos en cómo estos principios se manifiestan en el cerebro del estudiante, integrando la neurociencia para comprender mejor los procesos de aprendizaje.
+                </p>
+            </div>
+        </div>
+
+        <!-- Objetivos de Aprendizaje (Integrado en Introducción para mayor fluidez) -->
+         <div id="objetivos" class="tab-content">
+            <h2>Objetivos de Aprendizaje</h2>
+            <div class="card">
+                <ul>
+                    <li><strong>Comprender</strong> los fundamentos neurocientíficos de los dispositivos básicos para el aprendizaje (DBA).</li>
+                    <li><strong>Analizar</strong> cómo la memoria, la motivación, la atención, la
